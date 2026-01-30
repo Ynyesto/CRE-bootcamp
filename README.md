@@ -102,25 +102,25 @@ This project demonstrates a minimal Chainlink Runtime Environment (CRE) flow: an
 ┌─────────────────────────────────────────────────────────────────┐
 │                    COMPLETE FLOW                                │
 ├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  0. DEPLOY CONTRACT (Foundry)                                    │
-│     └─► forge create → PredictionMarket deployed on Sepolia      │
-│                                                                  │
-│  1. CREATE MARKET (HTTP Trigger)                                 │
+│                                                                 │
+│  0. DEPLOY CONTRACT (Foundry)                                   │
+│     └─► forge create → PredictionMarket deployed on Sepolia     │
+│                                                                 │
+│  1. CREATE MARKET (HTTP Trigger)                                │
 │     └─► HTTP Request → CRE Workflow → EVM Write → Market Live   │
-│                                                                  │
-│  2. PLACE PREDICTIONS (Direct Contract Calls)                    │
-│     └─► Users call predict() with ETH stakes                     │
-│                                                                  │
+│                                                                 │
+│  2. PLACE PREDICTIONS (Direct Contract Calls)                   │
+│     └─► Users call predict() with ETH stakes                    │
+│                                                                 │
 │  3. REQUEST SETTLEMENT (Direct Contract Call)                   │
-│     └─► Anyone calls requestSettlement() → Emits Event         │
-│                                                                  │
-│  4. SETTLE MARKET (Log Trigger)                                  │
+│     └─► Anyone calls requestSettlement() → Emits Event          │
+│                                                                 │
+│  4. SETTLE MARKET (Log Trigger)                                 │
 │     └─► Event → CRE Workflow → AI Query → EVM Write → Settled   │
-│                                                                  │
+│                                                                 │
 │  5. CLAIM WINNINGS (Direct Contract Call)                       │
 │     └─► Winners call claim() → Receive ETH payout               │
-│                                                                  │
+│                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
