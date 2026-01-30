@@ -4,7 +4,7 @@ This project uses **macOS Keychain** to securely store your Ethereum private key
 
 ## The Standard Convention (Reusable Across Projects)
 
-In your project’s `.env`, store **only the Keychain item name**, not the private key. Use the variable name your tool expects:
+In your project's `.env` (e.g. `prediction-market/.env`), store **only the Keychain item name**, not the private key. Use the variable name your tool expects:
 
 ```bash
 CRE_ETH_PRIVATE_KEY=ETH_DEV_PRIVATE_KEY   # for CRE
@@ -23,14 +23,14 @@ source "$HOME/.local/bin/keychain-env-shim.sh"
 Then in **any** project on this Mac that has `.env` with a Keychain reference (e.g. `CRE_ETH_PRIVATE_KEY=ETH_DEV_PRIVATE_KEY` or `PRIVATE_KEY=ETH_DEV_PRIVATE_KEY`), when you `cd` there (or open a terminal there), the shell automatically resolves those variables from Keychain and exports them. **Any** command you run in that shell — `cre`, Node scripts, etc. — sees the key, same as if it were written in `.env`. No wrapper needed.
 
 ```bash
-cd some-project
-cre workflow simulate ./my-workflow --target staging-settings   # just works
+cd cre-bootcamp
+cre workflow simulate prediction-market/my-workflow --target staging-settings   # just works
 ```
 
 **Option B — Explicit wrapper:** For one-off runs without relying on the shell hook:
 
 ```bash
-with-keychain -- cre workflow simulate ./my-workflow --target staging-settings
+with-keychain -- cre workflow simulate prediction-market/my-workflow --target staging-settings
 ```
 
 ## Quick Setup (One-time)
@@ -55,20 +55,20 @@ Then in any project that has `.env` with `CRE_ETH_PRIVATE_KEY=ETH_DEV_PRIVATE_KE
 
 ### 3) Verify it works
 
-Open a new terminal, go to the project root, and run:
+Open a new terminal, go to the repo root, and run:
 
 ```bash
-cre workflow simulate ./my-workflow --target staging-settings
+cre workflow simulate prediction-market/my-workflow --target staging-settings
 ```
 
-You should not see any “using default private key” warning.
+You should not see any "using default private key" warning.
 
 ## Extra Supported Conventions (Optional)
 
 Inside any project `.env`, you can also use:
 
 - `SOME_VAR=keychain:ITEM_NAME` — explicitly marks the value as a Keychain item name; the shim exports `SOME_VAR` with the secret.
-- Any `KEY=VALUE` where `VALUE` is a single-word identifier (e.g. `ETH_DEV_PRIVATE_KEY`) is looked up in Keychain; if found, `KEY` is exported with the secret. So you can use any variable name your tool expects (Hardhat’s `PRIVATE_KEY`, CRE’s `CRE_ETH_PRIVATE_KEY`).
+- Any `KEY=VALUE` where `VALUE` is a single-word identifier (e.g. `ETH_DEV_PRIVATE_KEY`) is looked up in Keychain; if found, `KEY` is exported with the secret. So you can use any variable name your tool expects (Hardhat's `PRIVATE_KEY`, CRE's `CRE_ETH_PRIVATE_KEY`).
 
 ## Managing Your Private Key
 
